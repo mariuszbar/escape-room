@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Escape Room – Secret Treasure</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f8ff;margin:0;padding:20px}
+.container{max-width:800px;margin:auto;background:white;padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+h1{text-align:center}
+button{padding:10px 15px;border:none;border-radius:8px;background:#4CAF50;color:white;cursor:pointer}
+button:hover{background:#45a049}
+input{padding:8px;border-radius:6px;border:1px solid #ccc;width:200px}
+.hidden{display:none}
+.timer{font-size:18px;font-weight:bold;color:#d9534f}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🏴‍☠️ Secret Treasure Escape</h1>
+<p>Work together and solve 5 easy puzzles to find the treasure!</p>
+
+<div id="setup">
+<label>Team Name: </label>
+<input id="teamName" placeholder="Team Heroes">
+<button onclick="startGame()">Start Game</button>
+</div>
+
+<div id="game" class="hidden">
+<p class="timer">Time left: <span id="time">600</span> seconds</p>
+<h2 id="question"></h2>
+<input id="answer" placeholder="Type answer here">
+<button onclick="checkAnswer()">Submit</button>
+<p id="feedback"></p>
+</div>
+
+<div id="finish" class="hidden">
+<h2>🎉 You found the treasure!</h2>
+<p>Great job team <span id="finalTeam"></span>!</p>
+<button onclick="location.reload()">Play Again</button>
+</div>
+
+</div>
+
+<script>
+const puzzles = [
+{q:"Puzzle 1: What color is the sky on a sunny day?", a:"BLUE"},
+{q:"Puzzle 2: What is 5 + 3?", a:"8"},
+{q:"Puzzle 3: Which animal says 'meow'?", a:"CAT"},
+{q:"Puzzle 4: How many legs does a spider have?", a:"8"},
+{q:"Puzzle 5: Spell the word: T R E A S U R E", a:"TREASURE"}
+];
+
+let current = 0;
+let timeLeft = 600;
+let timer;
+
+function startGame(){
+document.getElementById("setup").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+showPuzzle();
+timer = setInterval(updateTimer,1000);
+}
+
+function updateTimer(){
+timeLeft--;
+document.getElementById("time").innerText = timeLeft;
+if(timeLeft<=0){
+clearInterval(timer);
+alert("Time is up! Try again!");
+location.reload();
+}
+}
+
+function showPuzzle(){
+document.getElementById("question").innerText = puzzles[current].q;
+document.getElementById("answer").value="";
+document.getElementById("feedback").innerText="";
+}
+
+function checkAnswer(){
+let input = document.getElementById("answer").value.trim().toUpperCase();
+if(input === puzzles[current].a){
+current++;
+if(current<puzzles.length){
+showPuzzle();
+}else{
+clearInterval(timer);
+document.getElementById("game").classList.add("hidden");
+document.getElementById("finish").classList.remove("hidden");
+document.getElementById("finalTeam").innerText = document.getElementById("teamName").value || "Heroes";
+}
+}else{
+document.getElementById("feedback").innerText="Try again!";
+}
+}
+</script>
+
+</body>
+</html>
